@@ -356,6 +356,404 @@
         onerror="this.src='https://placehold.co/600x500/f3efe8/111111?text=Product+Image+(product-box.jpg)'">
     <a href="#order-form" class="product-buy-btn">Buy Now</a>
 </section>
+
+/* ================= Dragon Silicone Reusable Condom - Offer Card ================= */
+.offer-section {
+    padding: 20px 14px 28px 14px;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.offer-card {
+    width: 100%;
+    max-width: 520px;
+    background: #ffffff;
+    border: 2px solid #e68a00;
+    border-radius: 24px;
+    padding: 24px 18px 20px 18px;
+    box-shadow: 0 10px 30px rgba(230, 138, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.04);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+/* Top Red Header Pill: सीमित समय का ऑफर (SPECIAL DEAL) */
+.special-deal-pill {
+    background: linear-gradient(180deg, #d92222 0%, #b91c1c 100%);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    padding: 8px 22px;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    box-shadow: 0 4px 14px rgba(185, 28, 28, 0.35);
+    margin-bottom: 14px;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+
+/* 3 Chips: EXTRA SIZE, EXTRA THICKNESS, LONG TIMING */
+.benefit-chips {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.benefit-chip {
+    background: #fffdf0;
+    border: 1.5px solid #fcd34d;
+    color: #78350f;
+    font-size: 12.5px;
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    letter-spacing: 0.3px;
+}
+
+/* Middle Dashed Box: 50% OFF Badge on Left, Pricing on Right */
+.dashed-price-box {
+    width: 100%;
+    background: #fffdf5;
+    border: 1.5px dashed #f59e0b;
+    border-radius: 16px;
+    padding: 14px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 12px;
+}
+
+.price-badge-left {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.price-badge-left img {
+    width: 90px;
+    height: auto;
+    max-width: 95px;
+    display: block;
+    filter: drop-shadow(0 4px 10px rgba(239, 68, 68, 0.25));
+}
+
+.price-info-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 3px;
+}
+
+.mrp-line {
+    font-size: 14px;
+    font-weight: 700;
+    color: #475569;
+}
+
+.mrp-line del {
+    color: #ef4444;
+    font-weight: 800;
+    margin-left: 2px;
+    text-decoration: line-through;
+}
+
+.deal-line {
+    font-size: 15px;
+    font-weight: 800;
+    color: #1e293b;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    line-height: 1.2;
+}
+
+.deal-amount {
+    color: #047857;
+    font-size: 28px;
+    font-weight: 900;
+    letter-spacing: -0.5px;
+}
+
+.save-tag-pill {
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 6px;
+    display: inline-block;
+    margin-top: 2px;
+}
+
+/* Dual Shipping & Discreet COD Cards Row */
+.dual-trust-cards {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 16px;
+}
+
+.trust-mini-card {
+    flex: 1;
+    background: #f8fafc;
+    border: 1.2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+.trust-mini-icon {
+    font-size: 22px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.trust-mini-content {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+}
+
+.trust-mini-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+}
+
+.trust-mini-sub {
+    font-size: 11px;
+    font-weight: 600;
+    color: #2563eb;
+    margin: 0;
+}
+
+/* Order CTA Button */
+.order-now-btn {
+    width: 100%;
+    padding: 15px 20px;
+    border-radius: 50px;
+    background: linear-gradient(180deg, #d97706 0%, #b45309 100%);
+    color: #ffffff;
+    font-size: 18.5px;
+    font-weight: 900;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 8px 24px rgba(180, 83, 9, 0.45);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.order-now-btn::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transform: skewX(-20deg);
+    animation: btnShimmer 3.2s infinite;
+}
+
+@keyframes btnShimmer {
+    0% {
+        left: -100%;
+    }
+    28% {
+        left: 140%;
+    }
+    100% {
+        left: 140%;
+    }
+}
+
+.order-now-btn:active {
+    transform: scale(0.98);
+}
+
+/* Discreet Packaging Footnote */
+.order-secure-footnote {
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+    margin-top: 12px;
+    display: block;
+    text-align: center;
+}
+
+/* Section Headings */
+.section-title-highlight {
+    font-size: 22px;
+    font-weight: 800;
+    color: #047857;
+    text-align: center;
+    line-height: 1.35;
+    margin: 0 auto;
+}
+
+.section-title-red {
+    font-size: 16px;
+    font-weight: 700;
+    color: #dc2626;
+    text-align: center;
+    line-height: 1.35;
+    margin: 0 auto;
+}
+
+/* Order Form Section & Container */
+.order-form-box {
+    width: 100%;
+    max-width: 520px;
+    background-color: #1a1a1a;
+    border: 2px solid #e68a00;
+    border-radius: 16px;
+    padding: 22px 16px;
+    margin: 25px auto 0 auto;
+    text-align: left;
+    box-sizing: border-box;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-label {
+    display: block;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.form-label .req {
+    color: #ef4444;
+    font-weight: 800;
+}
+
+.form-control {
+    width: 100%;
+    background-color: #ffffff;
+    color: #111111;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    outline: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus {
+    border-color: #e68a00;
+    box-shadow: 0 0 0 2px rgba(230, 138, 0, 0.2);
+}
+
+/* Phone Prefix Input Styling */
+.phone-prefix-group {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    background-color: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    overflow: hidden;
+    box-sizing: border-box;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.phone-prefix-group:focus-within {
+    border-color: #e68a00;
+    box-shadow: 0 0 0 2px rgba(230, 138, 0, 0.2);
+}
+
+.phone-prefix-group.has-error {
+    border-color: #dc2626 !important;
+    box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2) !important;
+}
+
+.phone-prefix-badge {
+    background-color: #f3f4f6;
+    color: #111827;
+    font-size: 14.5px;
+    font-weight: 700;
+    padding: 12px 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-right: 1px solid #d1d5db;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+.phone-prefix-group .phone-input-field {
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    flex: 1;
+    padding: 12px 14px;
+    outline: none;
+    width: 100%;
+}
+
+.phone-prefix-group .phone-input-field:focus {
+    box-shadow: none !important;
+    border: none !important;
+}
+
+.phone-prefix-group .phone-input-field.has-error {
+    border-color: #dc2626 !important;
+}
+
+/* Mobile Stacking for Dual Cards & Price Box */
+@media (max-width: 480px) {
+    .dual-trust-cards {
+        flex-direction: column;
+    }
+
+    .dashed-price-box {
+        justify-content: center;
+    }
+}
+
+
+
+
+
+
         
         <!-- Order Form -->
         <section class="form-wrapper">
