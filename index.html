@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Store Catalog (18+)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f5f6fa;
+      color: #222;
+      line-height: 1.5;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: #111;
+      color: #eee;
+      font-size: 13px;
+      padding: 8px 20px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .badge-18 {
+      background: #d93025;
+      color: #fff;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    /* Header / Nav */
+    header {
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-container {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .logo { font-size: 20px; font-weight: 800; color: #111; }
+    nav a {
+      text-decoration: none;
+      color: #333;
+      margin-left: 18px;
+      font-weight: 500;
+      font-size: 14px;
+    }
+    nav a:hover { color: #d93025; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #1b1b2f, #2f2f4f);
+      color: #fff;
+      text-align: center;
+      padding: 50px 20px;
+    }
+    .hero h1 { font-size: 28px; margin-bottom: 10px; }
+    .hero p { color: #ddd; max-width: 600px; margin: 0 auto 20px; }
+    .btn {
+      display: inline-block;
+      background: #d93025;
+      color: #fff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 14px;
+    }
+    .btn:hover { background: #b5241b; }
+    .btn-secondary {
+      background: #444;
+    }
+
+    /* Sections */
+    .container {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 36px 20px;
+    }
+    .section-title {
+      font-size: 22px;
+      margin-bottom: 18px;
+      border-left: 4px solid #d93025;
+      padding-left: 10px;
+    }
+
+    /* Category Filter */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+    .filter-btn {
+      padding: 7px 14px;
+      border: 1px solid #ccc;
+      background: #fff;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .filter-btn.active {
+      background: #111;
+      color: #fff;
+      border-color: #111;
+    }
+
+    /* Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+    }
+    .card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      background: #e9ecef;
+    }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .card-title { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .card-code { font-size: 12px; color: #666; margin-bottom: 8px; }
+    .card-price { font-size: 16px; font-weight: 700; color: #d93025; margin-bottom: 12px; }
+    .card .btn { width: 100%; text-align: center; margin-top: auto; }
+
+    /* Footer */
+    footer {
+      background: #111;
+      color: #ccc;
+      padding: 28px 20px;
+      margin-top: 40px;
+      font-size: 13px;
+    }
+    .footer-inner {
+      max-width: 1150px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    footer a { color: #fff; text-decoration: none; margin-left: 12px; }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 10px;
+      padding: 24px;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    .modal h2 { font-size: 20px; margin-bottom: 12px; }
+    .close-btn {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+    }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+    .modal-actions { display: flex; gap: 10px; margin-top: 14px; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="topbar">
+    <div><span class="badge-18">18+</span> Adults Only</div>
+    <div>Support: support@yourdomain.com | Mon–Fri 9am–6pm</div>
+  </div>
+
+  <!-- Navigation -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">YourBrand</div>
+      <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About Us</a>
+        <a href="#products">Our Products</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <h1>Take A Look At Our Products</h1>
+    <p>Discreet catalog with product codes and quick order request.</p>
+    <a href="#products" class="btn">Browse Catalog</a>
+  </section>
+
+  <!-- Products Section -->
+  <main class="container" id="products">
+    <h2 class="section-title">Popular Products</h2>
+
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-cat="all">All</button>
+      <button class="filter-btn" data-cat="vibrator">Flashlight Vibrator</button>
+      <button class="filter-btn" data-cat="belt">Belt / Dildo Vibrator</button>
+      <button class="filter-btn" data-cat="crystal">Crystal Condom</button>
+      <button class="filter-btn" data-cat="dildo">Simple & Vibrate Dildo</button>
+      <button class="filter-btn" data-cat="pump">Pump</button>
+      <button class="filter-btn" data-cat="cover">Sleeve / Cover</button>
+      <button class="filter-btn" data-cat="doll">Love Doll</button>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+  </main>
+
+  <!-- About Section -->
+  <section class="container" id="about">
+    <h2 class="section-title">About Us</h2>
+    <p>Add your verified business description, shipping policy, and discreet packaging details here.</p>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="footer-inner">
+      <div>
+        <strong>Support Mail:</strong> support@yourdomain.com<br />
+        <strong>Hours:</strong> Mon–Fri 9am–6pm
+      </div>
+      <div>
+        Copyright © <span id="year"></span> YourBrand
+        <a href="#privacy">Privacy Policy</a>
+        <a href="#terms">Terms & Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Age Verification Modal (18+) -->
+  <div class="modal-overlay show" id="ageModal">
+    <div class="modal" style="text-align:center;">
+      <span class="badge-18" style="font-size:16px;padding:4px 12px;">18+</span>
+      <h2 style="margin-top:12px;">Age Verification</h2>
+      <p style="font-size:14px;color:#555;">This website contains age-restricted products. Please confirm you are 18 years or older.</p>
+      <div class="modal-actions" style="justify-content:center;">
+        <button class="btn" id="ageYes">I am 18+</button>
+        <button class="btn btn-secondary" id="ageNo">Exit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Now Modal -->
+  <div class="modal-overlay" id="orderModal">
+    <div class="modal">
+      <button class="close-btn" id="closeOrder">×</button>
+      <h2>Order Now</h2>
+      <form id="orderForm">
+        <div class="form-group">
+          <label>Selected Product</label>
+          <input type="text" id="orderProduct" readonly />
+        </div>
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="custName" required placeholder="Your name" />
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="custPhone" required placeholder="10-digit mobile number" />
+        </div>
+        <div class="form-group">
+          <label>Delivery Address</label>
+          <textarea id="custAddress" rows="3" required placeholder="Full address with pincode"></textarea>
+        </div>
+        <button type="submit" class="btn" style="width:100%;">Submit Order</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- OTP Verification Modal -->
+  <div class="modal-overlay" id="otpModal">
+    <div class="modal">
+      <button class="close-btn" id="closeOtp">×</button>
+      <h2>OTP Verification</h2>
+      <p style="font-size:13px;color:#555;margin-bottom:12px;">Enter the OTP sent to your phone number.</p>
+      <div class="form-group">
+        <label>OTP</label>
+        <input type="text" id="otpInput" maxlength="6" placeholder="Enter 6-digit OTP" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn" id="submitOtp" style="flex:1;">Submit</button>
+        <button class="btn btn-secondary" id="resendOtp" style="flex:1;">Resend OTP</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thank You Modal -->
+  <div class="modal-overlay" id="thankYouModal">
+    <div class="modal" style="text-align:center;">
+      <h2>Thank You!</h2>
+      <p style="color:#555;margin-bottom:16px;">Your order has been received. We will contact you shortly.</p>
+      <button class="btn" id="closeThankYou">Close</button>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Product Catalog Data (replace placeholder img URLs with your local images/ folder)
+    const products = [
+      ...Array.from({ length: 8 }, (_, i) => ({
+        name: "Flashlight Vibrator",
+        code: `F-0${i + 1}`,
+        price: 1599,
+        cat: "vibrator",
+        img: `images/f-0${i + 1}.jpg`
+      })),
+      { name: "Belt Dildo Vibrator", code: "D-01", price: 1699, cat: "belt", img: "images/d-01.jpg" },
+      { name: "Belt Dildo Vibrator", code: "D-02", price: 1699, cat: "belt", img: "images/d-02.jpg" },
+      { name: "Belt Dildo Vibrator", code: "D-03", price: 1699, cat: "belt", img: "images/d-03.jpg" },
+      { name: "Dildo Vibrator", code: "D-04", price: 1699, cat: "belt", img: "images/d-04.jpg" },
+      ...Array.from({ length: 4 }, (_, i) => ({
+        name: "Crystal Condom",
+        code: `CC-0${i + 1}`,
+        price: 1599,
+        cat: "crystal",
+        img: `images/cc-0${i + 1}.jpg`
+      })),
+      { name: "Simple Dildo", code: "Dildo-01", price: 1599, cat: "dildo", img: "images/dildo-01.jpg" },
+      { name: "Simple Dildo", code: "Dildo-02", price: 1599, cat: "dildo", img: "images/dildo-02.jpg" },
+      { name: "Vibrator Dildo", code: "Dildo-03", price: 1799, cat: "dildo", img: "images/dildo-03.jpg" },
+      { name: "Vibrator Dildo", code: "Dildo-04", price: 1799, cat: "dildo", img: "images/dildo-04.jpg" },
+      ...Array.from({ length: 4 }, (_, i) => ({
+        name: "Pump Massager",
+        code: `P-0${i + 1}`,
+        price: 1599,
+        cat: "pump",
+        img: `images/p-0${i + 1}.jpg`
+      })),
+      ...Array.from({ length: 4 }, (_, i) => ({
+        name: "Sleeve / Cover",
+        code: `C-0${i + 1}`,
+        price: 1599,
+        cat: "cover",
+        img: `images/c-0${i + 1}.jpg`
+      })),
+      ...Array.from({ length: 8 }, (_, i) => ({
+        name: "Love Doll",
+        code: `SD-0${i + 1}`,
+        price: 3000,
+        cat: "doll",
+        img: `images/sd-0${i + 1}.jpg`
+      }))
+    ];
+
+    const grid = document.getElementById("productGrid");
+
+    function renderProducts(filter = "all") {
+      const list = filter === "all" ? products : products.filter(p => p.cat === filter);
+      grid.innerHTML = list.map(p => `
+        <div class="card">
+          <img src="${p.img}" alt="${p.name}" onerror="this.src='https://placehold.co/400x300?text=${encodeURIComponent(p.code)}'" />
+          <div class="card-body">
+            <div class="card-title">${p.name}</div>
+            <div class="card-code">Product Code: ${p.code}</div>
+            <div class="card-price">Price: ₹${p.price}/-</div>
+            <button class="btn" onclick="openOrder('${p.name} (${p.code}) - ₹${p.price}')">Order Now</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    renderProducts();
+
+    // Category filter buttons
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderProducts(btn.dataset.cat);
+      });
+    });
+
+    // Modal helpers
+    const ageModal = document.getElementById("ageModal");
+    const orderModal = document.getElementById("orderModal");
+    const otpModal = document.getElementById("otpModal");
+    const thankYouModal = document.getElementById("thankYouModal");
+
+    document.getElementById("ageYes").onclick = () => ageModal.classList.remove("show");
+    document.getElementById("ageNo").onclick = () => { window.location.href = "https://www.google.com"; };
+
+    window.openOrder = (label) => {
+      document.getElementById("orderProduct").value = label;
+      orderModal.classList.add("show");
+    };
+
+    document.getElementById("closeOrder").onclick = () => orderModal.classList.remove("show");
+    document.getElementById("closeOtp").onclick = () => otpModal.classList.remove("show");
+    document.getElementById("closeThankYou").onclick = () => thankYouModal.classList.remove("show");
+
+    // Order submit -> open OTP modal (hook your Google Sheet / Apps Script URL here)
+    document.getElementById("orderForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      orderModal.classList.remove("show");
+      otpModal.classList.add("show");
+    });
+
+    document.getElementById("submitOtp").addEventListener("click", () => {
+      const otp = document.getElementById("otpInput").value.trim();
+      if (!otp) return alert("Please enter OTP");
+      otpModal.classList.remove("show");
+      thankYouModal.classList.add("show");
+      document.getElementById("orderForm").reset();
+      document.getElementById("otpInput").value = "";
+    });
+
+    document.getElementById("resendOtp").addEventListener("click", () => {
+      alert("OTP resent (connect your SMS API backend to send real OTPs).");
+    });
+  </script>
+</body>
+</html>
