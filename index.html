@@ -357,63 +357,259 @@
     <a href="#order-form" class="product-buy-btn">Buy Now</a>
 </section>
 
+<style>
+  .offer-section {
+    padding: 18px 14px 24px;
+    background: #ffffff;
+    display: flex;
+    justify-content: center;
+  }
+
+  .offer-card {
+    width: 100%;
+    max-width: 440px;
+    background: #ffffff;
+    border: 2px solid #e68a00;
+    border-radius: 24px;
+    padding: 22px 16px 18px;
+    box-shadow: 0 10px 28px rgba(230, 138, 0, 0.14);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .special-deal-pill {
+    background: linear-gradient(180deg, #dc2626 0%, #b91c1c 100%);
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 800;
+    padding: 8px 20px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 12px rgba(185, 28, 28, 0.3);
+  }
+
+  .benefit-chips {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-bottom: 14px;
+  }
+
+  .benefit-chip {
+    background: #fffdf0;
+    border: 1.5px solid #f59e0b;
+    color: #78350f;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 6px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .dashed-price-box {
+    width: 100%;
+    background: #fffdf5;
+    border: 1.5px dashed #f59e0b;
+    border-radius: 16px;
+    padding: 14px 12px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .price-badge-left {
+    width: 92px;
+    height: 92px;
+    flex: 0 0 92px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .price-badge-left img,
+  .price-badge-left svg {
+    width: 92px;
+    height: 92px;
+    display: block;
+  }
+
+  .price-info-right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 4px;
+  }
+
+  .mrp-line {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #475569;
+  }
+
+  .mrp-line del {
+    color: #ef4444;
+    font-weight: 800;
+  }
+
+  .deal-line {
+    font-size: 14.5px;
+    font-weight: 800;
+    color: #0f172a;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .deal-amount {
+    color: #047857;
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .save-tag-pill {
+    background: #dcfce7;
+    border: 1px solid #86efac;
+    color: #15803d;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 6px;
+  }
+
+  .dual-trust-cards {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .trust-mini-card {
+    background: #f8fafc;
+    border: 1.2px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+  }
+
+  .trust-mini-icon {
+    font-size: 20px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .trust-mini-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+  }
+
+  .trust-mini-sub {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #2563eb;
+    display: block;
+    line-height: 1.2;
+  }
+
+  .order-now-btn {
+    width: 100%;
+    padding: 15px 18px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #d97706 0%, #b45309 100%);
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 900;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 8px 20px rgba(180, 83, 9, 0.35);
+    letter-spacing: 0.4px;
+  }
+
+  .order-secure-footnote {
+    margin-top: 12px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #475569;
+  }
+</style>
+
 <section class="offer-section">
-    <div class="offer-card">
-        <!-- Top Red Header Pill -->
-        <div class="special-deal-pill">
-            🔥 सीमित समय का ऑफर (SPECIAL DEAL)
-        </div>
+  <div class="offer-card">
+    <div class="special-deal-pill">🔥 सीमित समय का ऑफर (SPECIAL DEAL)</div>
 
-        <!-- 3 Chips -->
-        <div class="benefit-chips">
-            <span class="benefit-chip">⚡ SIZE</span>
-            <span class="benefit-chip">💪 STAMINA</span>
-            <span class="benefit-chip">⏱️ TIMING</span>
-        </div>
-
-        <!-- Middle Dashed Box -->
-        <div class="dashed-price-box">
-            <div class="price-badge-left">
-                <img src="offer.webp" alt="50% OFF Badge"
-                    onerror="this.src='https://placehold.co/96x96/ef4444/ffffff?text=50%25+OFF'">
-            </div>
-            <div class="price-info-right">
-                <div class="mrp-line">M.R.P.: <del>₹2,998/-</del></div>
-                <div class="deal-line">डील कीमत: <span class="deal-amount">₹1,499/-</span></div>
-                <div class="save-tag-pill">बचत: ₹1,499 (50% छूट)</div>
-            </div>
-        </div>
-
-        <!-- Dual Trust Cards -->
-        <div class="dual-trust-cards">
-            <div class="trust-mini-card">
-                <span class="trust-mini-icon">🚚</span>
-                <div class="trust-mini-content">
-                    <h5 class="trust-mini-title">मुफ़्त शिपिंग</h5>
-                    <span class="trust-mini-sub">Free Express Delivery</span>
-                </div>
-            </div>
-            <div class="trust-mini-card">
-                <span class="trust-mini-icon">💵</span>
-                <div class="trust-mini-content">
-                    <h5 class="trust-mini-title">कैश ऑन डिलीवरी</h5>
-                    <span class="trust-mini-sub">Cash on Delivery (COD)</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Order CTA Button -->
-        <a href="#order-form" class="order-now-btn">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
-                <path
-                    d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z" />
-            </svg>
-            <span>ORDER NOW ₹1499/-</span>
-        </a>
-
-        <!-- Lock Footnote -->
-        <span class="order-secure-footnote">🔒 100% गोपनीय व सुरक्षित पार्सल | पहले कोई पेमेंट नहीं</span>
+    <div class="benefit-chips">
+      <span class="benefit-chip">⚡ SIZE</span>
+      <span class="benefit-chip">💪 STAMINA</span>
+      <span class="benefit-chip">⏱️ TIMING</span>
     </div>
+
+    <div class="dashed-price-box">
+      <div class="price-badge-left">
+        <img
+          src="offer.webp"
+          alt="50% OFF"
+          onload="this.nextElementSibling.style.display='none'"
+          onerror="this.style.display='none'"
+        />
+        <svg viewBox="0 0 120 120" aria-label="50% OFF">
+          <polygon
+            fill="#ef4444"
+            points="60,2 71,16 89,9 93,27 112,28 108,46 120,60 108,74 112,92 93,93 89,111 71,104 60,118 49,104 31,111 27,93 8,92 12,74 0,60 12,46 8,28 27,27 31,9 49,16"
+          />
+          <text x="60" y="56" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="900">50%</text>
+          <text x="60" y="82" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="900">OFF</text>
+        </svg>
+      </div>
+
+      <div class="price-info-right">
+        <div class="mrp-line">M.R.P.: <del>₹2,998/-</del></div>
+        <div class="deal-line">डील कीमत: <span class="deal-amount">₹1,499/-</span></div>
+        <div class="save-tag-pill">बचत: ₹1,499 (50% छूट)</div>
+      </div>
+    </div>
+
+    <div class="dual-trust-cards">
+      <div class="trust-mini-card">
+        <span class="trust-mini-icon">🚚</span>
+        <div>
+          <h5 class="trust-mini-title">मुफ़्त शिपिंग</h5>
+          <span class="trust-mini-sub">Free Express Delivery</span>
+        </div>
+      </div>
+      <div class="trust-mini-card">
+        <span class="trust-mini-icon">💵</span>
+        <div>
+          <h5 class="trust-mini-title">कैश ऑन डिलीवरी</h5>
+          <span class="trust-mini-sub">Cash on Delivery (COD)</span>
+        </div>
+      </div>
+    </div>
+
+    <a href="#order-form" class="order-now-btn">
+      <span>🛒 ORDER NOW ₹1499/-</span>
+    </a>
+
+    <span class="order-secure-footnote">🔒 100% गोपनीय व सुरक्षित पार्सल | पहले कोई पेमेंट नहीं</span>
+  </div>
 </section>
 
 
