@@ -55,17 +55,15 @@
             justify-content: center;
         }
 
-        /* Main mobile-first wrapper */
         .page-container {
             width: 100%;
             max-width: 480px;
             background-color: #ffffff;
             min-height: 100vh;
             box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
-            padding-bottom: 110px; /* Space for sticky footer bar */
+            padding-bottom: 110px;
         }
 
-        /* Top Header */
         .top-header {
             background-color: #E98F00;
             width: 100%;
@@ -108,22 +106,30 @@
             letter-spacing: 0.3px;
         }
 
-        /* Banner Image Space */
+        /* Flush Stacked Banners (Zero Gap) */
         .banner-section {
             width: 100%;
             padding: 12px;
             background-color: #ffffff;
         }
 
-        .main-banner-img {
+        .banner-stack {
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            background-color: #ffffff;
+        }
+
+        .banner-stack img {
             width: 100%;
             height: auto;
             display: block;
-            border-radius: 8px;
-            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+            margin: 0;
+            padding: 0;
+            border-radius: 0;
         }
 
-        /* Order Form Section */
         .form-wrapper {
             padding: 10px 14px 24px 14px;
         }
@@ -178,7 +184,6 @@
             font-size: 13.5px;
         }
 
-        /* Phone Prefix Input */
         .phone-prefix-group {
             display: flex;
             align-items: stretch;
@@ -254,7 +259,6 @@
         .form-submit-btn:hover { background-color: #d67a00; }
         .form-submit-btn:active { transform: scale(0.99); }
 
-        /* Sticky Footer Bar */
         .sticky-footer-bar {
             position: fixed;
             bottom: 0;
@@ -331,13 +335,17 @@
             </div>
         </header>
 
-        <!-- Step 1: Main Banner Space -->
+        <!-- Flush Stacked Banners -->
         <section class="banner-section">
-            <img src="banner.jpg" alt="एक बार खरीदें हमेशा प्रयोग करें - One Time Purchase All Time Uses" class="main-banner-img"
-                onerror="this.src='https://placehold.co/960x420/ffffff/111111?text=Banner+Space+(banner.jpg)'">
+            <div class="banner-stack">
+                <img src="banner.png" alt="स्वर्णिम कल्प माजूम Banner"
+                    onerror="this.src='https://placehold.co/960x420/ffffff/111111?text=Banner+1+(banner.png)'">
+                <img src="banner 2.png" alt="एक बार खरीदें हमेशा प्रयोग करें - One Time Purchase All Time Uses"
+                    onerror="this.src='https://placehold.co/960x220/ffffff/d93025?text=Banner+2+(banner+2.png)'">
+            </div>
         </section>
 
-        <!-- Order Form (Existing working form kept intact) -->
+        <!-- Order Form -->
         <section class="form-wrapper">
             <div class="order-form-box" id="order-form">
                 <form id="leadForm" onsubmit="handleFormSubmit(event)">
