@@ -62,48 +62,109 @@
             min-height: 100vh;
             box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
             padding-bottom: 110px;
+            overflow-x: hidden;
         }
 
-        .top-header {
-            background-color: #E98F00;
-            width: 100%;
-            padding: 12px 16px;
-        }
-
-        .header-content {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-        }
-
-        .header-left {
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-        }
-
-        .header-logo {
-            height: 44px;
-            width: auto;
-            max-width: 130px;
-            object-fit: contain;
+        .page-container img {
+            max-width: 100%;
+            height: auto;
             display: block;
         }
 
-        .header-right {
-            flex-grow: 1;
-            text-align: right;
+        /* 2-Tier Top Header */
+        .site-header-wrap {
+            width: 100%;
+            position: sticky;
+            top: 0;
+            z-index: 1001;
         }
 
-        .header-title {
+        .top-alert-bar {
+            background-color: #ff5a00;
             color: #ffffff;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
             font-family: 'Roboto', sans-serif;
-            font-size: 13px;
-            font-weight: 800;
-            line-height: 1.25;
-            text-transform: uppercase;
-            letter-spacing: 0.3px;
+        }
+
+        .age-badge-text {
+            color: #0b1f4d;
+            font-size: 20px;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .support-mail-link {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .main-nav-bar {
+            background-color: #062a5c;
+            padding: 0 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 0 auto;
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 12.5px;
+            font-weight: 700;
+            padding: 10px 10px;
+            display: inline-block;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 0;
+            margin: 0 auto;
+        }
+
+        .nav-icon-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: none;
+            background-color: #1c3f73;
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .nav-menu-btn {
+            background-color: #ff5a00;
         }
 
         /* Flush Stacked Banners (Zero Gap) */
@@ -130,6 +191,249 @@
             border-radius: 0;
         }
 
+        /* Caption Text */
+        .banner-caption-section {
+            padding: 8px 14px 14px 14px;
+            text-align: center;
+            background-color: #ffffff;
+        }
+
+        .hero-desc {
+            color: #111111;
+            font-size: 15.5px;
+            font-weight: 700;
+            line-height: 1.5;
+            margin: 0 auto;
+            max-width: 440px;
+        }
+
+        /* Product Image + Buy Button */
+        .product-buy-section {
+            width: 100%;
+            padding: 8px 14px 18px 14px;
+            background-color: #ffffff;
+            text-align: center;
+        }
+
+        .product-buy-img {
+            width: 100%;
+            max-width: 380px;
+            height: auto;
+            display: block;
+            margin: 0 auto 14px auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+        }
+
+        .product-buy-btn {
+            display: inline-block;
+            width: 100%;
+            max-width: 380px;
+            padding: 14px 20px;
+            background-color: #111111;
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: 800;
+            text-decoration: none;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+        }
+
+        /* Offer Card */
+        .offer-section {
+            padding: 18px 14px 24px;
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+        }
+
+        .offer-card {
+            width: 100%;
+            max-width: 440px;
+            background: #ffffff;
+            border: 2px solid #e68a00;
+            border-radius: 24px;
+            padding: 22px 16px 18px;
+            box-shadow: 0 10px 28px rgba(230, 138, 0, 0.14);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .special-deal-pill {
+            background: linear-gradient(180deg, #dc2626 0%, #b91c1c 100%);
+            color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 800;
+            padding: 8px 20px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 12px rgba(185, 28, 28, 0.3);
+        }
+
+        .benefit-chips {
+            display: flex;
+            flex-wrap: nowrap;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            margin-bottom: 14px;
+        }
+
+        .benefit-chip {
+            background: #fffdf0;
+            border: 1.5px solid #f59e0b;
+            color: #78350f;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 6px 11px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .dashed-price-box {
+            width: 100%;
+            background: #fffdf5;
+            border: 1.5px dashed #f59e0b;
+            border-radius: 16px;
+            padding: 14px 12px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .price-badge-left {
+            width: 92px;
+            height: 92px;
+            flex: 0 0 92px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .price-badge-left img,
+        .price-badge-left svg {
+            width: 92px;
+            height: 92px;
+            display: block;
+        }
+
+        .price-info-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-align: left;
+            gap: 4px;
+        }
+
+        .mrp-line {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #475569;
+        }
+
+        .mrp-line del {
+            color: #ef4444;
+            font-weight: 800;
+        }
+
+        .deal-line {
+            font-size: 14.5px;
+            font-weight: 800;
+            color: #0f172a;
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .deal-amount {
+            color: #047857;
+            font-size: 26px;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .save-tag-pill {
+            background: #dcfce7;
+            border: 1px solid #86efac;
+            color: #15803d;
+            font-size: 11.5px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 6px;
+        }
+
+        .dual-trust-cards {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .trust-mini-card {
+            background: #f8fafc;
+            border: 1.2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-align: left;
+        }
+
+        .trust-mini-icon {
+            font-size: 20px;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .trust-mini-title {
+            font-size: 12.5px;
+            font-weight: 800;
+            color: #0f172a;
+            margin: 0;
+        }
+
+        .trust-mini-sub {
+            font-size: 10.5px;
+            font-weight: 600;
+            color: #2563eb;
+            display: block;
+            line-height: 1.2;
+        }
+
+        .order-now-btn {
+            width: 100%;
+            padding: 15px 18px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #d97706 0%, #b45309 100%);
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 900;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 8px 20px rgba(180, 83, 9, 0.35);
+            letter-spacing: 0.4px;
+        }
+
+        .order-secure-footnote {
+            margin-top: 12px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #475569;
+        }
+
+        /* Order Form */
         .form-wrapper {
             padding: 10px 14px 24px 14px;
         }
@@ -259,6 +563,7 @@
         .form-submit-btn:hover { background-color: #d67a00; }
         .form-submit-btn:active { transform: scale(0.99); }
 
+        /* Sticky Footer Bar */
         .sticky-footer-bar {
             position: fixed;
             bottom: 0;
@@ -321,317 +626,120 @@
 </head>
 
 <body>
+    <div class="page-container" id="home">
+        <!-- 2-Tier Top Header -->
+        <div class="site-header-wrap">
+            <div class="top-alert-bar">
+                <span class="age-badge-text">18+</span>
+                <a href="mailto:info@prosliconpowernightbold.in.net" class="support-mail-link">
+                    ✉️ info@prosliconpowernightbold.in.net
+                </a>
+            </div>
 
-   <div class="site-header-wrap">
-    <div class="top-alert-bar">
-        <span class="age-badge-text">18+</span>
-        <a href="mailto:info@prosliconpowernightbold.in.net" class="support-mail-link">
-            ✉️ info@prosliconpowernightbold.in.net
-        </a>
-    </div>
-
-    <nav class="main-nav-bar" aria-label="Primary Navigation">
-        <div class="nav-links">
-            <a href="#home">Home</a>
-            <a href="#about">About Us</a>
-            <a href="#products">Our Product</a>
-            <a href="#order-form">Order Now</a>
-            <a href="#contact">Contact</a>
+            <nav class="main-nav-bar" aria-label="Primary Navigation">
+                <div class="nav-links">
+                    <a href="#home">Home</a>
+                    <a href="#about">About Us</a>
+                    <a href="#products">Our Product</a>
+                    <a href="#order-form">Order Now</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="nav-actions">
+                    <a href="#contact" class="nav-icon-btn" aria-label="Facebook">f</a>
+                    <a href="#contact" class="nav-icon-btn" aria-label="Twitter">𝕏</a>
+                    <a href="#order-form" class="nav-icon-btn" aria-label="Search">🔍</a>
+                    <a href="#order-form" class="nav-icon-btn nav-menu-btn" aria-label="Menu">☰</a>
+                </div>
+            </nav>
         </div>
-        <div class="nav-actions">
-            <a href="#contact" class="nav-icon-btn" aria-label="Facebook">f</a>
-            <a href="#contact" class="nav-icon-btn" aria-label="Twitter">𝕏</a>
-            <a href="#order-form" class="nav-icon-btn" aria-label="Search">🔍</a>
-            <a href="#order-form" class="nav-icon-btn nav-menu-btn" aria-label="Menu">☰</a>
-        </div>
-    </nav>
-</div>
 
         <!-- Flush Stacked Banners -->
-        <section class="banner-section">
+        <section class="banner-section" id="about">
             <div class="banner-stack">
                 <img src="banner.jpg" alt="स्वर्णिम कल्प माजूम Banner"
-                    onerror="this.src='https://placehold.co/960x420/ffffff/111111?text=Banner+1+(banner.png)'">
+                    onerror="this.src='https://placehold.co/960x420/ffffff/111111?text=Banner+1+(banner.jpg)'">
                 <img src="banner 2.png" alt="एक बार खरीदें हमेशा प्रयोग करें - One Time Purchase All Time Uses"
                     onerror="this.src='https://placehold.co/960x220/ffffff/d93025?text=Banner+2+(banner+2.png)'">
             </div>
         </section>
 
-<section style="padding: 8px 14px 14px 14px; text-align: center; background-color: #ffffff;">
-    <p class="hero-desc" style="font-weight: 700; max-width: 440px;">
-        पहनते ही तुरंत साइज और मोटाई बढ़ाएं, और बिना थके लंबे समय तक संतुष्टि का आनंद लें।
-    </p>
-</section>
+        <!-- Caption Text -->
+        <section class="banner-caption-section">
+            <p class="hero-desc">
+                पहनते ही तुरंत साइज और मोटाई बढ़ाएं, और बिना थके लंबे समय तक संतुष्टि का आनंद लें।
+            </p>
+        </section>
 
-<section class="product-buy-section">
-    <img src="3 product image .webp" alt="Reusable Sleeve Product" class="product-buy-img"
-        onerror="this.src='https://placehold.co/600x500/f3efe8/111111?text=Product+Image+(product-box.jpg)'">
-    <a href="#order-form" class="product-buy-btn">Buy Now</a>
-</section>
+        <!-- Product Image + Buy Button -->
+        <section class="product-buy-section" id="products">
+            <img src="3 product image .webp" alt="Reusable Sleeve Product" class="product-buy-img"
+                onerror="this.src='https://placehold.co/600x500/f3efe8/111111?text=Product+Image'">
+            <a href="#order-form" class="product-buy-btn">Buy Now</a>
+        </section>
 
-<style>
-  .offer-section {
-    padding: 18px 14px 24px;
-    background: #ffffff;
-    display: flex;
-    justify-content: center;
-  }
+        <!-- Offer Card -->
+        <section class="offer-section">
+            <div class="offer-card">
+                <div class="special-deal-pill">🔥 सीमित समय का ऑफर (SPECIAL DEAL)</div>
 
-  .offer-card {
-    width: 100%;
-    max-width: 440px;
-    background: #ffffff;
-    border: 2px solid #e68a00;
-    border-radius: 24px;
-    padding: 22px 16px 18px;
-    box-shadow: 0 10px 28px rgba(230, 138, 0, 0.14);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    font-family: 'Poppins', sans-serif;
-  }
+                <div class="benefit-chips">
+                    <span class="benefit-chip">⚡ SIZE</span>
+                    <span class="benefit-chip">💪 STAMINA</span>
+                    <span class="benefit-chip">⏱️ TIMING</span>
+                </div>
 
-  .special-deal-pill {
-    background: linear-gradient(180deg, #dc2626 0%, #b91c1c 100%);
-    color: #ffffff;
-    font-size: 13.5px;
-    font-weight: 800;
-    padding: 8px 20px;
-    border-radius: 999px;
-    margin-bottom: 14px;
-    box-shadow: 0 4px 12px rgba(185, 28, 28, 0.3);
-  }
+                <div class="dashed-price-box">
+                    <div class="price-badge-left">
+                        <img
+                            src="offer.webp"
+                            alt="50% OFF"
+                            onload="this.nextElementSibling.style.display='none'"
+                            onerror="this.style.display='none'"
+                        />
+                        <svg viewBox="0 0 120 120" aria-label="50% OFF">
+                            <polygon
+                                fill="#ef4444"
+                                points="60,2 71,16 89,9 93,27 112,28 108,46 120,60 108,74 112,92 93,93 89,111 71,104 60,118 49,104 31,111 27,93 8,92 12,74 0,60 12,46 8,28 27,27 31,9 49,16"
+                            />
+                            <text x="60" y="56" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="900">50%</text>
+                            <text x="60" y="82" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="900">OFF</text>
+                        </svg>
+                    </div>
 
-  .benefit-chips {
-    display: flex;
-    flex-wrap: nowrap;
-    justify-content: center;
-    gap: 8px;
-    width: 100%;
-    margin-bottom: 14px;
-  }
+                    <div class="price-info-right">
+                        <div class="mrp-line">M.R.P.: <del>₹2,998/-</del></div>
+                        <div class="deal-line">डील कीमत: <span class="deal-amount">₹1,499/-</span></div>
+                        <div class="save-tag-pill">बचत: ₹1,499 (50% छूट)</div>
+                    </div>
+                </div>
 
-  .benefit-chip {
-    background: #fffdf0;
-    border: 1.5px solid #f59e0b;
-    color: #78350f;
-    font-size: 12px;
-    font-weight: 800;
-    padding: 6px 11px;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
+                <div class="dual-trust-cards">
+                    <div class="trust-mini-card">
+                        <span class="trust-mini-icon">🚚</span>
+                        <div>
+                            <h5 class="trust-mini-title">मुफ़्त शिपिंग</h5>
+                            <span class="trust-mini-sub">Free Express Delivery</span>
+                        </div>
+                    </div>
+                    <div class="trust-mini-card">
+                        <span class="trust-mini-icon">💵</span>
+                        <div>
+                            <h5 class="trust-mini-title">कैश ऑन डिलीवरी</h5>
+                            <span class="trust-mini-sub">Cash on Delivery (COD)</span>
+                        </div>
+                    </div>
+                </div>
 
-  .dashed-price-box {
-    width: 100%;
-    background: #fffdf5;
-    border: 1.5px dashed #f59e0b;
-    border-radius: 16px;
-    padding: 14px 12px;
-    margin-bottom: 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
+                <a href="#order-form" class="order-now-btn">
+                    <span>🛒 ORDER NOW ₹1499/-</span>
+                </a>
 
-  .price-badge-left {
-    width: 92px;
-    height: 92px;
-    flex: 0 0 92px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
+                <span class="order-secure-footnote">🔒 100% गोपनीय व सुरक्षित पार्सल | पहले कोई पेमेंट नहीं</span>
+            </div>
+        </section>
 
-  .price-badge-left img,
-  .price-badge-left svg {
-    width: 92px;
-    height: 92px;
-    display: block;
-  }
-
-  .price-info-right {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    text-align: left;
-    gap: 4px;
-  }
-
-  .mrp-line {
-    font-size: 13.5px;
-    font-weight: 700;
-    color: #475569;
-  }
-
-  .mrp-line del {
-    color: #ef4444;
-    font-weight: 800;
-  }
-
-  .deal-line {
-    font-size: 14.5px;
-    font-weight: 800;
-    color: #0f172a;
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-
-  .deal-amount {
-    color: #047857;
-    font-size: 26px;
-    font-weight: 900;
-    line-height: 1;
-  }
-
-  .save-tag-pill {
-    background: #dcfce7;
-    border: 1px solid #86efac;
-    color: #15803d;
-    font-size: 11.5px;
-    font-weight: 800;
-    padding: 3px 10px;
-    border-radius: 6px;
-  }
-
-  .dual-trust-cards {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    margin-bottom: 16px;
-  }
-
-  .trust-mini-card {
-    background: #f8fafc;
-    border: 1.2px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 10px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    text-align: left;
-  }
-
-  .trust-mini-icon {
-    font-size: 20px;
-    line-height: 1;
-    flex-shrink: 0;
-  }
-
-  .trust-mini-title {
-    font-size: 12.5px;
-    font-weight: 800;
-    color: #0f172a;
-    margin: 0;
-  }
-
-  .trust-mini-sub {
-    font-size: 10.5px;
-    font-weight: 600;
-    color: #2563eb;
-    display: block;
-    line-height: 1.2;
-  }
-
-  .order-now-btn {
-    width: 100%;
-    padding: 15px 18px;
-    border-radius: 999px;
-    background: linear-gradient(180deg, #d97706 0%, #b45309 100%);
-    color: #ffffff;
-    font-size: 18px;
-    font-weight: 900;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    box-shadow: 0 8px 20px rgba(180, 83, 9, 0.35);
-    letter-spacing: 0.4px;
-  }
-
-  .order-secure-footnote {
-    margin-top: 12px;
-    font-size: 12px;
-    font-weight: 700;
-    color: #475569;
-  }
-</style>
-
-<section class="offer-section">
-  <div class="offer-card">
-    <div class="special-deal-pill">🔥 सीमित समय का ऑफर (SPECIAL DEAL)</div>
-
-    <div class="benefit-chips">
-      <span class="benefit-chip">⚡ SIZE</span>
-      <span class="benefit-chip">💪 STAMINA</span>
-      <span class="benefit-chip">⏱️ TIMING</span>
-    </div>
-
-    <div class="dashed-price-box">
-      <div class="price-badge-left">
-        <img
-          src="offer.webp"
-          alt="50% OFF"
-          onload="this.nextElementSibling.style.display='none'"
-          onerror="this.style.display='none'"
-        />
-        <svg viewBox="0 0 120 120" aria-label="50% OFF">
-          <polygon
-            fill="#ef4444"
-            points="60,2 71,16 89,9 93,27 112,28 108,46 120,60 108,74 112,92 93,93 89,111 71,104 60,118 49,104 31,111 27,93 8,92 12,74 0,60 12,46 8,28 27,27 31,9 49,16"
-          />
-          <text x="60" y="56" text-anchor="middle" fill="#ffffff" font-size="26" font-weight="900">50%</text>
-          <text x="60" y="82" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="900">OFF</text>
-        </svg>
-      </div>
-
-      <div class="price-info-right">
-        <div class="mrp-line">M.R.P.: <del>₹2,998/-</del></div>
-        <div class="deal-line">डील कीमत: <span class="deal-amount">₹1,499/-</span></div>
-        <div class="save-tag-pill">बचत: ₹1,499 (50% छूट)</div>
-      </div>
-    </div>
-
-    <div class="dual-trust-cards">
-      <div class="trust-mini-card">
-        <span class="trust-mini-icon">🚚</span>
-        <div>
-          <h5 class="trust-mini-title">मुफ़्त शिपिंग</h5>
-          <span class="trust-mini-sub">Free Express Delivery</span>
-        </div>
-      </div>
-      <div class="trust-mini-card">
-        <span class="trust-mini-icon">💵</span>
-        <div>
-          <h5 class="trust-mini-title">कैश ऑन डिलीवरी</h5>
-          <span class="trust-mini-sub">Cash on Delivery (COD)</span>
-        </div>
-      </div>
-    </div>
-
-    <a href="#order-form" class="order-now-btn">
-      <span>🛒 ORDER NOW ₹1499/-</span>
-    </a>
-
-    <span class="order-secure-footnote">🔒 100% गोपनीय व सुरक्षित पार्सल | पहले कोई पेमेंट नहीं</span>
-  </div>
-</section>
-
-
-
-
-
-
-        
         <!-- Order Form -->
-        <section class="form-wrapper">
+        <section class="form-wrapper" id="contact">
             <div class="order-form-box" id="order-form">
                 <form id="leadForm" onsubmit="handleFormSubmit(event)">
                     <div class="form-group">
