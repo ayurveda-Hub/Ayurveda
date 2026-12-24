@@ -1218,6 +1218,62 @@
 
             window.location.href = 'thanks.html';
         }
+        (function () {
+    const track = document.getElementById('productSliderTrack');
+    const box = document.getElementById('productSliderBox');
+    const dotsWrap = document.getElementById('sliderDots');
+    const prevBtn = document.getElementById('prevSlideBtn');
+    const nextBtn = document.getElementById('nextSlideBtn');
+    if (!track || !box) return;
+
+    const slides = track.querySelectorAll('.product-slide');
+    const total = slides.length;
+    if (total <= 1) return;
+
+    let index = 0;
+    let timer = null;
+
+    const dots = dotsWrap ? Array.from({ length: total }, (_, i) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'slider-dot' + (i === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', `Slide ${i + 1}`);
+        dot.addEventListener('click', () => {
+            goTo(i);
+            restart();
+        });
+        dotsWrap.appendChild(dot);
+        return dot;
+    }) : [];
+
+    function goTo(nextIndex) {
+        index = (nextIndex + total) % total;
+        track.style.transform = `translateX(-${index * 100}%)`;
+        dots.forEach((d, i) => d.classList.toggle('active', i === index));
+    }
+
+    function start() {
+        stop();
+        timer = setInterval(() => goTo(index + 1), 3000);
+    }
+
+    function stop() {
+        if (timer) clearInterval(timer);
+    }
+
+    function restart() {
+        stop();
+        start();
+    }
+
+    prevBtn?.addEventListener('click', () => { goTo(index - 1); restart(); });
+    nextBtn?.addEventListener('click', () => { goTo(index + 1); restart(); });
+    box.addEventListener('mouseenter', stop);
+    box.addEventListener('mouseleave', start);
+
+    goTo(0);
+    start();
+})();
     </script>
 </body>
 
