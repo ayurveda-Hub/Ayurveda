@@ -706,6 +706,142 @@
             border-radius: 999px;
             background: #e68a00;
         }
+        /* Customer Review Slider */
+.review-slider-section {
+    width: 100%;
+    padding: 16px 12px 20px;
+    background-color: #ffffff;
+}
+
+.review-slider-heading {
+    text-align: center;
+    color: #062a5c;
+    font-size: 20px;
+    font-weight: 900;
+    margin: 0 0 12px 0;
+}
+
+.review-slider-box {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.review-slider-track {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    transition: transform 0.55s ease-in-out;
+    will-change: transform;
+}
+
+.review-slide {
+    flex: 0 0 100%;
+    min-width: 100%;
+    max-width: 100%;
+    padding: 2px 4px;
+}
+
+.review-card-box {
+    background-color: #fffdf5;
+    border: 2.5px solid #e68a00;
+    border-radius: 12px;
+    padding: 16px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    box-shadow: 0 4px 12px rgba(230, 138, 0, 0.12);
+}
+
+.review-img-frame {
+    width: 68px;
+    height: 68px;
+    flex: 0 0 68px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #e68a00;
+    background: #ffffff;
+}
+
+.review-img-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.review-content {
+    flex: 1;
+    text-align: left;
+}
+
+.review-user-name {
+    margin: 0 0 4px 0;
+    color: #062a5c;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.review-stars {
+    color: #e68a00;
+    font-size: 13px;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.review-user-text {
+    margin: 0;
+    color: #111111;
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.review-slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(6, 42, 92, 0.78);
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+}
+
+.review-slider-arrow.prev { left: 4px; }
+.review-slider-arrow.next { right: 4px; }
+
+.review-slider-dots {
+    display: flex;
+    justify-content: center;
+    gap: 7px;
+    padding-top: 10px;
+}
+
+.review-slider-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    border: none;
+    background: #cbd5e1;
+    cursor: pointer;
+    padding: 0;
+}
+
+.review-slider-dot.active {
+    width: 22px;
+    border-radius: 999px;
+    background: #e68a00;
+}
     </style>
 </head>
 
@@ -1194,7 +1330,115 @@ onerror="this.style.display='none'"
     </h2>
 </section>
 
-        
+<!-- Customer Reviews Auto Slider (Dragon Silicone Reusable Condom) -->
+<section class="review-slider-section" aria-label="Customer Reviews Slider">
+    <h3 class="review-slider-heading">ग्राहकों के सच्चे अनुभव ⭐</h3>
+
+    <div class="review-slider-box" id="reviewSliderBox">
+        <div class="review-slider-track" id="reviewSliderTrack">
+            <!-- Review 1: Ankita -->
+            <div class="review-slide">
+                <div class="review-card-box">
+                    <div class="review-img-frame">
+                        <img src="REV1.webp" alt="Ankita" onerror="this.style.display='none'">
+                    </div>
+                    <div class="review-content">
+                        <h4 class="review-user-name">Ankita (From Haryana)</h4>
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-user-text">
+                            यह वास्तव में बहुत आरामदायक और असरदार उत्पाद है। बिना किसी दवा या केमिकल के, Dragon Silicone Reusable Condom ने हमारे निजी पलों में तुरंत बेहतर ग्रिप और संतुष्टि दी है।
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review 2: Ravi -->
+            <div class="review-slide">
+                <div class="review-card-box">
+                    <div class="review-img-frame">
+                        <img src="REV2.webp" alt="Ravi" onerror="this.style.display='none'">
+                    </div>
+                    <div class="review-content">
+                        <h4 class="review-user-name">Ravi (From Jodhpur)</h4>
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-user-text">
+                            मैं सच में हैरान हूँ कि बिना किसी गोली या स्प्रे के इसका सॉफ्ट मेडिकल-ग्रेड सिलिकॉन कितना फर्क डालता है। बेहतर फिट और कंट्रोल के लिए मैं इसे 100% पसंद करता हूँ। Thank You Dragon Silicone!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review 3: Kavita -->
+            <div class="review-slide">
+                <div class="review-card-box">
+                    <div class="review-img-frame">
+                        <img src="REV3.webp" alt="Kavita" onerror="this.style.display='none'">
+                    </div>
+                    <div class="review-content">
+                        <h4 class="review-user-name">कविता (From Delhi)</h4>
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-user-text">
+                            Dragon Silicone Reusable Condom के इस्तेमाल से हमारे निजी जीवन में बहुत शानदार बदलाव आया है। अब बिना किसी साइड इफेक्ट के पूरा संतोष, आराम और खुशहाली है।
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review 4: Jeetu -->
+            <div class="review-slide">
+                <div class="review-card-box">
+                    <div class="review-img-frame">
+                        <img src="REV4.webp" alt="Jeetu" onerror="this.style.display='none'">
+                    </div>
+                    <div class="review-content">
+                        <h4 class="review-user-name">जीतू (From Jodhpur)</h4>
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-user-text">
+                            शादी के बाद मेरे आत्मविश्वास और अनुभव में बहुत जबरदस्त सुधार हुआ है। इसका आसान और रियूज़ेबल डिज़ाइन रिश्ते को एक नया उत्साह देता है। Thank You!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review 5: Amit -->
+            <div class="review-slide">
+                <div class="review-card-box">
+                    <div class="review-img-frame">
+                        <img src="REV5.webp" alt="Amit" onerror="this.style.display='none'">
+                    </div>
+                    <div class="review-content">
+                        <h4 class="review-user-name">Amit (From Patna)</h4>
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-user-text">
+                            Dragon Silicone Reusable Condom का अनुभव वाकई बहुत कमाल का है। पहले मुझे कमजोरी और कंट्रोल की कमी महसूस होती थी, लेकिन इसे पहनते ही अतिरिक्त साइज और बेहतर ग्रिप मिल गई।
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review 6: Rajiv -->
+            <div class="review-slide">
+                <div class="review-card-box">
+                    <div class="review-img-frame">
+                        <img src="REV6.webp" alt="Rajiv" onerror="this.style.display='none'">
+                    </div>
+                    <div class="review-content">
+                        <h4 class="review-user-name">Rajiv (From Jodhpur)</h4>
+                        <div class="review-stars">★★★★★</div>
+                        <p class="review-user-text">
+                            मेरे वैवाहिक जीवन में Dragon Silicone Reusable Condom ने एक नया आत्मविश्वास भर दिया है। साफ करने में आसान, सॉफ्ट और पूरी तरह सुरक्षित बाहरी विकल्प है!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button type="button" class="review-slider-arrow prev" id="prevReviewBtn" aria-label="Previous review">‹</button>
+        <button type="button" class="review-slider-arrow next" id="nextReviewBtn" aria-label="Next review">›</button>
+    </div>
+
+    <div class="review-slider-dots" id="reviewSliderDots" aria-label="Review indicators"></div>
+</section>        
         
 </div>
 
