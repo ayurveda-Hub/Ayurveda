@@ -1056,14 +1056,14 @@
 
 <div style="width: 100%; margin: 12px 0 4px;">
     <img
-        src="resurch .webp"
+        src="resurch.webp"
         alt="Discreet Packaging & Delivery"
         style="width: 100%; height: auto; display: block; border-radius: 10px;"
         onerror="this.style.display='none'"
     />
 </div>
 
-        <!-- Bordered Bold Quote Box (Amber/Gold Theme) -->
+<!-- Bordered Bold Quote Box (Amber/Gold Theme) -->
 <section style="padding: 12px; background-color: #ffffff;">
     <div style="border: 4px solid #e68a00; background-color: #fffdf5; border-radius: 10px; padding: 22px 16px; text-align: center;">
         <p style="margin: 0; color: #062a5c; font-size: 18px; font-weight: 800; line-height: 1.55;">
@@ -1072,14 +1072,14 @@
     </div>
 </section>
 
-        <!-- Bold Orange Headline Section -->
+<!-- Bold Orange Headline Section -->
 <section style="padding: 18px 14px; background-color: #ffffff; text-align: center;">
     <h2 style="margin: 0; color: #e68a00; font-size: 24px; font-weight: 900; line-height: 1.35;">
         बिना किसी दवा या साइड इफेक्ट के, तुरंत बेहतर ग्रिप, साइज और कंट्रोल कैसे पाएं?
     </h2>
 </section>
 
-        <!-- Bordered Bold Text Box (Amber/Gold Theme) -->
+<!-- Bordered Bold Text Box (Amber/Gold Theme) -->
 <section style="padding: 12px; background-color: #ffffff;">
     <div style="border: 4px solid #e68a00; background-color: #fffdf5; border-radius: 10px; padding: 22px 16px; text-align: center;">
         <p style="margin: 0 0 14px 0; color: #062a5c; font-size: 16.5px; font-weight: 700; line-height: 1.6;">
@@ -1092,27 +1092,24 @@
     </div>
 </section>
 
-        
-        
-    </div>
+<script>
+    // Sticky Footer Countdown Timer
+    (function () {
+        let totalSeconds = 15 * 60;
+        const timerEl = document.getElementById('stickyTimer');
+        if (!timerEl) return;
 
-    <script>
-        // Sticky Footer Countdown Timer
-        (function () {
-            let totalSeconds = 15 * 60;
-            const timerEl = document.getElementById('stickyTimer');
-            if (!timerEl) return;
-
-            setInterval(() => {
-                if (totalSeconds <= 0) {
-                    totalSeconds = 15 * 60;
-                }
-                const m = Math.floor(totalSeconds / 60);
-                const s = totalSeconds % 60;
-                timerEl.textContent = `${String(m).padStart(2, '0')} : ${String(s).padStart(2, '0')}`;
-                totalSeconds--;
-            }, 1000);
-        })();
+        setInterval(() => {
+            if (totalSeconds <= 0) {
+                totalSeconds = 15 * 60;
+            }
+            const m = Math.floor(totalSeconds / 60);
+            const s = totalSeconds % 60;
+            timerEl.textContent = `${String(m).padStart(2, '0')} : ${String(s).padStart(2, '0')}`;
+            totalSeconds--;
+        }, 1000);
+    })();
+</script>
 
         // Google Apps Script Web App URL
         const GOOGLE_SHEET_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbzEXTHWwx04ZmhcsTtq7nx3Tc-JgqYsPpidPjmQCM3cOBSY4ou8PI1Kjh7mf8f7N1Si/exec";
