@@ -1772,6 +1772,75 @@ totalSeconds--;
     goTo(0);
     start();
 })();
+// Customer Reviews Auto Slider (Safe Init)
+(function () {
+    function initReviewSlider() {
+        const track = document.getElementById('reviewSliderTrack');
+        const box = document.getElementById('reviewSliderBox');
+        const dotsWrap = document.getElementById('reviewSliderDots');
+        const prevBtn = document.getElementById('prevReviewBtn');
+        const nextBtn = document.getElementById('nextReviewBtn');
+        if (!track || !box) return;
+
+        const slides = Array.from(track.querySelectorAll('.review-slide'));
+        const total = slides.length;
+        if (total <= 1) return;
+
+        let index = 0;
+        let timer = null;
+
+        if (dotsWrap) dotsWrap.innerHTML = '';
+        const dots = dotsWrap ? slides.map((_, i) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'review-slider-dot' + (i === 0 ? ' active' : '');
+            dot.setAttribute('aria-label', 'Review ' + (i + 1));
+            dot.addEventListener('click', () => {
+                goTo(i);
+                restart();
+            });
+            dotsWrap.appendChild(dot);
+            return dot;
+        }) : [];
+
+        function goTo(nextIndex) {
+            index = (nextIndex + total) % total;
+            track.style.transform = 'translateX(-' + (index * 100) + '%)';
+            dots.forEach((d, i) => d.classList.toggle('active', i === index));
+        }
+
+        function stop() {
+            if (timer) {
+                clearInterval(timer);
+                timer = null;
+            }
+        }
+
+        function start() {
+            stop();
+            timer = setInterval(() => goTo(index + 1), 3500);
+        }
+
+        function restart() {
+            stop();
+            start();
+        }
+
+        if (prevBtn) prevBtn.addEventListener('click', () => { goTo(index - 1); restart(); });
+        if (nextBtn) nextBtn.addEventListener('click', () => { goTo(index + 1); restart(); });
+        box.addEventListener('mouseenter', stop);
+        box.addEventListener('mouseleave', start);
+
+        goTo(0);
+        start();
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initReviewSlider);
+    } else {
+        initReviewSlider();
+    }
+})();
     </script>
 </body>
 
